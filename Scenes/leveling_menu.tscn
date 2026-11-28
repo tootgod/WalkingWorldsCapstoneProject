@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dptdvodq1xv5m"]
+
+[ext_resource type="Texture2D" uid="uid://dd60c824e284r" path="res://WhiteSquare.png" id="1_30jf5"]
+
+[node name="LevelingMenu" type="Control" unique_id=128222815]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=1108315718]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 600.0
+
+[node name="Title" type="Label" parent="BackgroundPanel" unique_id=1658690281]
+layout_mode = 0
+offset_top = 57.0
+offset_right = 270.0
+offset_bottom = 80.0
+text = "Training Hall"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundPanel" unique_id=1696939801]
+layout_mode = 0
+offset_top = 116.0
+offset_right = 270.0
+offset_bottom = 121.0
+texture = ExtResource("1_30jf5")
+
+[node name="Char1Info" type="HBoxContainer" parent="BackgroundPanel" unique_id=343938009]
+layout_mode = 0
+offset_top = 121.0
+offset_right = 270.0
+offset_bottom = 219.0
+
+[node name="Char1Name" type="Label" parent="BackgroundPanel/Char1Info" unique_id=1950948305]
+layout_mode = 2
+text = "Lorum Ipsum"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/Char1Info" unique_id=1516460479]
+layout_mode = 2
+
+[node name="CurrentLevelLabel" type="Label" parent="BackgroundPanel/Char1Info/VBoxContainer" unique_id=1959848486]
+layout_mode = 2
+text = "Level:1"
+horizontal_alignment = 1
+
+[node name="CurrentEXP" type="Label" parent="BackgroundPanel/Char1Info/VBoxContainer" unique_id=1046920220]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Curr EXP: 1000000000000000"
+
+[node name="ToNext" type="Label" parent="BackgroundPanel/Char1Info/VBoxContainer" unique_id=1351509607]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Next Level : 100000000000000"
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundPanel/Char1Info/VBoxContainer" unique_id=890578708]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="BackgroundPanel/Char1Info/VBoxContainer/CenterContainer" unique_id=1050716305]
+custom_maximum_size = Vector2(146.215, 50)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Press to level Up"
+
+[node name="Char2Info" type="HBoxContainer" parent="BackgroundPanel" unique_id=1096243689]
+layout_mode = 0
+offset_top = 231.0
+offset_right = 270.0
+offset_bottom = 329.0
+
+[node name="Char1Name" type="Label" parent="BackgroundPanel/Char2Info" unique_id=739394255]
+layout_mode = 2
+text = "Lorum Ipsum"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/Char2Info" unique_id=1653188051]
+layout_mode = 2
+
+[node name="CurrentLevelLabel" type="Label" parent="BackgroundPanel/Char2Info/VBoxContainer" unique_id=47062149]
+layout_mode = 2
+text = "Level:1"
+horizontal_alignment = 1
+
+[node name="CurrentEXP" type="Label" parent="BackgroundPanel/Char2Info/VBoxContainer" unique_id=361596350]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Curr EXP: 1000000000000000"
+
+[node name="ToNext" type="Label" parent="BackgroundPanel/Char2Info/VBoxContainer" unique_id=143194812]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Next Level : 100000000000000"
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundPanel/Char2Info/VBoxContainer" unique_id=2144860196]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="BackgroundPanel/Char2Info/VBoxContainer/CenterContainer" unique_id=1861016989]
+custom_maximum_size = Vector2(146.215, 50)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Press to level Up"
+
+[node name="TextureRect2" type="TextureRect" parent="BackgroundPanel" unique_id=1629141262]
+layout_mode = 0
+offset_top = 226.0
+offset_right = 270.0
+offset_bottom = 231.0
+texture = ExtResource("1_30jf5")
+
+[node name="Char3Info" type="HBoxContainer" parent="BackgroundPanel" unique_id=1857025873]
+layout_mode = 0
+offset_top = 341.0
+offset_right = 270.0
+offset_bottom = 439.0
+
+[node name="Char1Name" type="Label" parent="BackgroundPanel/Char3Info" unique_id=1932804062]
+layout_mode = 2
+text = "Lorum Ipsum"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackgroundPanel/Char3Info" unique_id=1593363103]
+layout_mode = 2
+
+[node name="CurrentLevelLabel" type="Label" parent="BackgroundPanel/Char3Info/VBoxContainer" unique_id=976463636]
+layout_mode = 2
+text = "Level:1"
+horizontal_alignment = 1
+
+[node name="CurrentEXP" type="Label" parent="BackgroundPanel/Char3Info/VBoxContainer" unique_id=305304698]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Curr EXP: 1000000000000000"
+
+[node name="ToNext" type="Label" parent="BackgroundPanel/Char3Info/VBoxContainer" unique_id=519652287]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Next Level : 100000000000000"
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundPanel/Char3Info/VBoxContainer" unique_id=1741474408]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="BackgroundPanel/Char3Info/VBoxContainer/CenterContainer" unique_id=611469433]
+custom_maximum_size = Vector2(146.215, 50)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Press to level Up"
+
+[node name="TextureRect3" type="TextureRect" parent="BackgroundPanel" unique_id=1702185141]
+layout_mode = 0
+offset_top = 336.0
+offset_right = 270.0
+offset_bottom = 341.0
+texture = ExtResource("1_30jf5")
+
+[node name="TextureRect4" type="TextureRect" parent="BackgroundPanel" unique_id=1981806626]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 447.0
+offset_right = 271.0
+offset_bottom = 452.0
+texture = ExtResource("1_30jf5")
+
+[node name="Button" type="Button" parent="." unique_id=1092411249]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 494.0
+offset_right = 182.90323
+offset_bottom = 540.0
+text = "Exit"
