@@ -1,6 +1,7 @@
 extends Node3D
 var gate_menu_instance: Node
 const TOWN_MENU = preload("res://Scenes/town_menu.tscn")
+const TAILOR_MENU = preload("res://Scenes/tailor_menu.tscn")
 const SHOP_MENU = preload("res://Scenes/shop_menu.tscn")
 const BAR_MENU = preload("res://Scenes/bar_menu.tscn")
 const GATE_MENU = preload("uid://d3v327pw2ktcn")
@@ -9,7 +10,7 @@ const BATTLE_SCENE = preload("uid://bpaixwb52t8da")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	preload("res://Scripts/tailor_menu.gd").apply_saved_outfit($PlayerControlledCharacter)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,6 +21,13 @@ func _process(delta: float) -> void:
 func _on_town_hall_town_hall_pressed(event_position:Vector3) -> void:
 		$"UI".add_child(TOWN_MENU.instantiate())
 		$PlayerControlledCharacter.set_movement_target(event_position)
+
+
+func _on_tailor_shop_pressed(event_position: Vector3) -> void:
+	if $UI.has_node("Tailor Menu"):
+		return
+	$UI.add_child(TAILOR_MENU.instantiate())
+	$PlayerControlledCharacter.set_movement_target(event_position)
 
 
 func _on_shop_shop_pressed(event_position:Vector3) -> void:

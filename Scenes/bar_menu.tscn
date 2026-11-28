@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cuj5lbdqvmajf"]
 
-[ext_resource type="Script" path="res://Scripts/bar_menu.gd" id="1_bar"]
+[ext_resource type="Script" uid="uid://dl8yoobyfcml6" path="res://Scripts/bar_menu.gd" id="1_bar"]
 
-[node name="Bar Menu" type="Control"]
+[node name="Bar Menu" type="Control" unique_id=810596858]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,25 +11,29 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bar")
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Shade" type="ColorRect" parent="." unique_id=451250989]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Close" type="Button" parent="."]
+[node name="Close" type="Button" parent="." unique_id=1060259922]
 layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -54.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = 54.0
-text = "X"
+grow_horizontal = 0
 tooltip_text = "Close Bar"
+text = "X"
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=2027658314]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,39 +42,50 @@ offset_left = 16.0
 offset_top = 56.0
 offset_right = -16.0
 offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Content"]
+[node name="Title" type="Label" parent="Content" unique_id=183085912]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="Party" type="Label" parent="Content"]
+[node name="Party" type="Label" parent="Content" unique_id=2129911034]
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Upgrade" type="Button" parent="Content"]
+[node name="Upgrade" type="Button" parent="Content" unique_id=1203810165]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Scroll" type="ScrollContainer" parent="Content"]
+[node name="Scroll" type="ScrollContainer" parent="Content" unique_id=236664676]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Roster" type="GridContainer" parent="Content/Scroll"]
+[node name="Roster" type="GridContainer" parent="Content/Scroll" unique_id=1912472377]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 
-[node name="Status" type="Label" parent="Content"]
+[node name="Status" type="Label" parent="Content" unique_id=112920335]
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Content" unique_id=1100349052]
+layout_mode = 2
+
+[node name="Hire" type="Button" parent="Content/Buttons" unique_id=1670428229]
+layout_mode = 2
+
+[node name="Party" type="Button" parent="Content/Buttons" unique_id=646693416]
+layout_mode = 2
 
 [connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="Content/Upgrade" to="." method="_on_upgrade_pressed"]
