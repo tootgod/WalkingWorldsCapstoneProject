@@ -264,3 +264,4 @@ func _friendly_error(code: int, data) -> String:
 		if info.has(key):
 			return str(info[key])
 	return "Something went wrong (error %d)." % code
+	
