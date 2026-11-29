@@ -41,3 +41,7 @@ func _on_go_on_walk_button_pressed() -> void:
 		return
 
 	get_tree().change_scene_to_packed.call_deferred(walking_scene)
+
+
+func _on_save_game_button_pressed() -> void:
+	GlobalManager.save_game()

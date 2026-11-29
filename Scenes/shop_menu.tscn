@@ -11,15 +11,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Shade" type="ColorRect" parent="." unique_id=1396518577]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=2101748231]
 layout_mode = 1
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -108.0
@@ -33,17 +36,18 @@ vertical_alignment = 1
 
 [node name="Close Button" type="Button" parent="." unique_id=2140636913]
 layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -54.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = 54.0
+tooltip_text = "Close Smithy"
 theme_override_font_sizes/font_size = 24
 text = "X"
-tooltip_text = "Close Smithy"
 
-[node name="Back Button" type="Button" parent="."]
+[node name="Back Button" type="Button" parent="." unique_id=2050529378]
 visible = false
 layout_mode = 0
 offset_left = 10.0
@@ -52,53 +56,59 @@ offset_right = 76.0
 offset_bottom = 54.0
 text = "Back"
 
-[node name="Welcome Actions" type="CenterContainer" parent="."]
+[node name="Welcome Actions" type="CenterContainer" parent="." unique_id=1736391540]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 116.0
 offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Welcome Actions"]
+[node name="Buttons" type="VBoxContainer" parent="Welcome Actions" unique_id=1365487875]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Create Button" type="Button" parent="Welcome Actions/Buttons"]
+[node name="Create Button" type="Button" parent="Welcome Actions/Buttons" unique_id=1092774789]
 custom_minimum_size = Vector2(194, 60)
 layout_mode = 2
 text = "Create Equipment"
 
-[node name="Upgrade Button" type="Button" parent="Welcome Actions/Buttons"]
+[node name="Upgrade Button" type="Button" parent="Welcome Actions/Buttons" unique_id=1977816945]
 custom_minimum_size = Vector2(194, 60)
 layout_mode = 2
 text = "Upgrade Equipment"
 
-[node name="Greeting" type="ColorRect" parent="."]
+[node name="Greeting" type="ColorRect" parent="." unique_id=58203726]
 layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -120.0
 color = Color(0, 0, 0, 0.35)
 
-[node name="Dialogue" type="Label" parent="Greeting"]
+[node name="Dialogue" type="Label" parent="Greeting" unique_id=1105650014]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
 offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 19
 text = "Hello, welcome to my shop! How can I help you?"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Craftable Items" type="Label" parent="."]
+[node name="Craftable Items" type="Label" parent="." unique_id=850421077]
 visible = false
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_top = 105.0
 offset_bottom = 135.0
@@ -106,9 +116,10 @@ theme_override_font_sizes/font_size = 20
 text = "Craftable Items"
 horizontal_alignment = 1
 
-[node name="Recipe Scroll" type="ScrollContainer" parent="."]
+[node name="Recipe Scroll" type="ScrollContainer" parent="." unique_id=1844048381]
 visible = false
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
@@ -117,15 +128,16 @@ offset_right = -16.0
 offset_bottom = -54.0
 horizontal_scroll_mode = 0
 
-[node name="Recipes" type="GridContainer" parent="Recipe Scroll"]
+[node name="Recipes" type="GridContainer" parent="Recipe Scroll" unique_id=1891378397]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 
-[node name="Status" type="Label" parent="."]
+[node name="Status" type="Label" parent="." unique_id=266347447]
 visible = false
 layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
