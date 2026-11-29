@@ -2,6 +2,7 @@ extends Control
 
 @export var walking_scene: PackedScene
 @export var walk_button: Button
+const LEVELING_MENU = preload("res://Scenes/leveling_menu.tscn")
 
 
 func _ready() -> void:
@@ -45,3 +46,8 @@ func _on_go_on_walk_button_pressed() -> void:
 
 func _on_save_game_button_pressed() -> void:
 	GlobalManager.save_game()
+
+
+func _on_level_up_button_pressed() -> void:
+	add_sibling(LEVELING_MENU.instantiate())
+	queue_free.call_deferred()
