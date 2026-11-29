@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://bonxlyyl2plik"]
+
+[ext_resource type="Script" uid="uid://bd8nbftoeyfwe" path="res://Scripts/tailor_menu.gd" id="menu"]
+[ext_resource type="PackedScene" uid="uid://dw2f4y2gbsl40" path="res://Assets/TempAssets/KenneyAssets/kenney_mini-characters/Models/GLB format/character-female-e.glb" id="model"]
+
+[node name="Tailor Menu" type="Control" unique_id=434616325]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("menu")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1250122370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Title" type="Label" parent="." unique_id=1312045815]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.0
+offset_top = 58.0
+offset_right = 108.0
+offset_bottom = 116.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "Tailor Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close Button" type="Button" parent="." unique_id=681813492]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 54.0
+grow_horizontal = 0
+tooltip_text = "Close Tailor Shop"
+theme_override_font_sizes/font_size = 24
+text = "X"
+
+[node name="Welcome Actions" type="CenterContainer" parent="." unique_id=29639041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 116.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Wardrobe" type="Button" parent="Welcome Actions" unique_id=1845541252]
+custom_minimum_size = Vector2(194, 60)
+layout_mode = 2
+text = "Wardrobe"
+
+[node name="WardrobePanel" type="HBoxContainer" parent="Welcome Actions" unique_id=1550413682]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Preview" type="SubViewportContainer" parent="Welcome Actions/WardrobePanel" unique_id=1253313803]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Viewport" type="SubViewport" parent="Welcome Actions/WardrobePanel/Preview" unique_id=2004179465]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(110, 138)
+render_target_update_mode = 0
+
+[node name="Character" parent="Welcome Actions/WardrobePanel/Preview/Viewport" unique_id=558470516 instance=ExtResource("model")]
+
+[node name="Camera" type="Camera3D" parent="Welcome Actions/WardrobePanel/Preview/Viewport" unique_id=1973045174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 2)
+projection = 1
+size = 1.08
+
+[node name="Light" type="DirectionalLight3D" parent="Welcome Actions/WardrobePanel/Preview/Viewport" unique_id=623931858]
+transform = Transform3D(0.9689124, -0.10761219, 0.2227742, 0, 0.90044713, 0.43496552, -0.24740396, -0.4214435, 0.8724544, 0, 0, 0)
+
+[node name="Colors" type="VBoxContainer" parent="Welcome Actions/WardrobePanel" unique_id=453883297]
+layout_mode = 2
+alignment = 1
+
+[node name="Pants" type="Button" parent="Welcome Actions/WardrobePanel/Colors" unique_id=1384351795]
+custom_minimum_size = Vector2(142, 44)
+layout_mode = 2
+text = "Pants: Original"
+
+[node name="Shirt" type="Button" parent="Welcome Actions/WardrobePanel/Colors" unique_id=779097658]
+custom_minimum_size = Vector2(142, 44)
+layout_mode = 2
+text = "Shirt: Original"
+
+[node name="Hair" type="Button" parent="Welcome Actions/WardrobePanel/Colors" unique_id=585872884]
+custom_minimum_size = Vector2(142, 44)
+layout_mode = 2
+text = "Hair: Original"
+
+[connection signal="pressed" from="Close Button" to="." method="queue_free"]
+[connection signal="pressed" from="Welcome Actions/Wardrobe" to="." method="_open_wardrobe"]

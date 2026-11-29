@@ -77,3 +77,6 @@ func processBonus(value: int) -> int:
 	if equipmentLevel == 0:
 		return value
 	return int(((value +(0.7*(value * (equipmentLevel - 1)))) * weaponRank) + (2*weaponRank-1) )
+
+
+	

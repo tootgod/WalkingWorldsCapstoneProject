@@ -22,7 +22,7 @@ func _on_close_button_pressed() -> void:
 # (deletes the saved login so the game won't auto-log them in) and
 # sends them back to the welcome screen.
 func _on_log_out_button_pressed() -> void:
-	$"Log Out Button".disabled = true  # stop double taps while waiting for the server
+	$"Welcome Actions/Buttons/Log Out Button".disabled = true  # stop double taps while waiting for the server
 	await Auth.sign_out()
 	get_tree().change_scene_to_file("res://welcome.tscn")
 
@@ -41,3 +41,7 @@ func _on_go_on_walk_button_pressed() -> void:
 		return
 
 	get_tree().change_scene_to_packed.call_deferred(walking_scene)
+
+
+func _on_save_game_button_pressed() -> void:
+	GlobalManager.save_game()

@@ -98,6 +98,7 @@ func apply_equipment_action(equipment: Equipment) -> void:
 	else:
 		success = GlobalManager.upgradeEquipment(equipment)
 		$Status.text = "Upgraded %s to Lv %d." % [equipment.itemName, equipment.equipmentLevel] if success else "Upgrade requirements not met."
+
 	refresh_cards()
 
 
