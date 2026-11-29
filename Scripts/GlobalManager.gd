@@ -165,7 +165,7 @@ func unloadBattle():
 func _ready() -> void:
 	var generator := EquipmentItemGenerator.new()
 	var pictures := []
-
+	loadGame()
 	while pictures.size() < 38:
 		var rank := 1 if pictures.size() % 3 < 2 else 2
 		var item := generator.generateRandomEquipment(rank)
@@ -175,6 +175,8 @@ func _ready() -> void:
 			CRAFTABLE_EQUIPMENT.append(item)
 
 	generator.free()
+	
+	
 	
 func save_outfit(colors: Dictionary) -> bool:
 	var token := await Auth.get_access_token()
@@ -208,3 +210,21 @@ func load_outfit() -> bool:
 	outfit_colors = DEFAULT_OUTFIT.duplicate()
 	outfit_colors.merge(colors, true)
 	return true
+
+func save_game():
+	var saveGame:SaveGame = SaveGame.new()
+	saveGame.CRAFTABLE_EQUIPMENT = CRAFTABLE_EQUIPMENT
+	saveGame.equipmentInventoryArray = equipmentInventoryArray
+	saveGame.playerCharacter1 = playerCharacter1
+	saveGame.playerCharacter2 = playerCharacter2
+	saveGame.playerCharacter3 = playerCharacter3
+	var error = ResourceSaver.save(saveGame,"user://saveGame.tres")
+	
+func loadGame():
+	var data = load("user://saveGame.tres") as SaveGame
+	if data:
+		CRAFTABLE_EQUIPMENT = data.CRAFTABLE_EQUIPMENT 
+		equipmentInventoryArray = data.equipmentInventoryArray
+		playerCharacter1 = data.playerCharacter1 
+		playerCharacter2 = data.playerCharacter2 
+		playerCharacter3 = data.playerCharacter3 
