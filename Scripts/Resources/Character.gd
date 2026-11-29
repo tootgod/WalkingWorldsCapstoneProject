@@ -69,3 +69,15 @@ extends Resource
 @export var intelligenceRemainder: float = 0.0
 @export var speedRemainder: float = 0.0
 @export var luckRemainder: float = 0.0
+
+func calcRemainingXP()->int:
+	var xp:int = 100 + pow(5,currentLevel)
+	return xp
+
+func attemptLevelUp()->bool:
+	if currentExperience >= (100 + pow(2,currentLevel)):
+		currentExperience -= (100 + pow(2,currentLevel))
+		currentLevel += 1
+		return true
+	else:return false
+		
