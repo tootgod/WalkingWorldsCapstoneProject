@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dn67823udi8co"]
+
+[ext_resource type="Script" uid="uid://cwikm38c4wdda" path="res://Scenes/dungeon_entrance_menu.gd" id="1_10qkp"]
+
+[node name="DungeonEntranceMenu" type="Control" unique_id=1696428420]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_10qkp")
+
+[node name="Panel" type="Panel" parent="." unique_id=589742368]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 600.0
+
+[node name="ExitButton" type="Button" parent="Panel" unique_id=226024870]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 518.0
+offset_right = 173.0
+offset_bottom = 568.0
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[node name="Label" type="Label" parent="." unique_id=1978656047]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 56.0
+offset_right = 206.0
+offset_bottom = 79.0
+text = "Choose a Dungeon"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1343357843]
+layout_mode = 0
+offset_top = 125.0
+offset_right = 269.0
+offset_bottom = 504.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2073630672]
+layout_mode = 2
+
+[node name="KeyLabel" type="Label" parent="." unique_id=1617300543]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 476.0
+offset_right = 194.0
+offset_bottom = 499.0
+text = "Dungeon Keys: 0"

@@ -6,3 +6,4 @@ extends Resource
 @export var playerCharacter1:CharacterResource = null
 @export var playerCharacter2:CharacterResource = null
 @export var playerCharacter3:CharacterResource = null
+@export var dungeonKeyAmount:int = 0
