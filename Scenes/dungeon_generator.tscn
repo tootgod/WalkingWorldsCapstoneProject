@@ -33,7 +33,6 @@ size = 46.495827
 navigation_mesh = SubResource("NavigationMesh_qvrrf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=130318464]
-visible = false
 offset_left = -88.0
 offset_top = -76.0
 offset_right = 377.0
