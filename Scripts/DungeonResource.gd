@@ -1,6 +1,7 @@
 class_name DungeonResource
 extends Resource
 
-var dungeonLevel:int = 1:
+@export var dungeonLevel:int = 1:
 	set(value):
 		dungeonLevel = max(1,value)
+@export var upgraded:bool = false

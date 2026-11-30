@@ -45,7 +45,13 @@ var playerCharacter3:CharacterResource = null
 var oldCamera:Camera3D
 var currentBattle:Node3D
 var dungeonRes:DungeonResource = preload("res://Resources/DefaultDungeon.tres")
-var dungeonKeys:int = 0
+var dungeonKeysAmount:int = 0:
+	set(value):
+		dungeonKeysAmount = value
+		dungeonKeysChanged.emit()
+signal dungeonKeysChanged
+var dungGen:DungeonResourceGenerator = DungeonResourceGenerator.new()
+var dungeonsInvArray:Array[DungeonResource] = [dungGen.generateDungeonResource(1),dungGen.generateDungeonResource(2),dungGen.generateDungeonResource(3)]
 
 signal momentumChanged(newMomentum:int)
 var momentum:int:
@@ -218,6 +224,7 @@ func save_game():
 	saveGame.playerCharacter1 = playerCharacter1
 	saveGame.playerCharacter2 = playerCharacter2
 	saveGame.playerCharacter3 = playerCharacter3
+	saveGame.dungeonKeyAmount = dungeonKeysAmount
 	var error = ResourceSaver.save(saveGame,"user://saveGame.tres")
 	
 func loadGame():
@@ -228,3 +235,4 @@ func loadGame():
 		playerCharacter1 = data.playerCharacter1 
 		playerCharacter2 = data.playerCharacter2 
 		playerCharacter3 = data.playerCharacter3 
+		dungeonKeysAmount = data.dungeonKeyAmount

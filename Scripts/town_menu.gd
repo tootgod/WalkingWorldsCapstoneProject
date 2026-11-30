@@ -3,6 +3,7 @@ extends Control
 @export var walking_scene: PackedScene
 @export var walk_button: Button
 const LEVELING_MENU = preload("res://Scenes/leveling_menu.tscn")
+const DUNGEON_ENTRANCE_MENU = preload("res://Scenes/dungeon_entrance_menu.tscn")
 
 
 func _ready() -> void:
@@ -29,9 +30,8 @@ func _on_log_out_button_pressed() -> void:
 
 
 func _on_dungeon_button_pressed() -> void:
-	get_tree().change_scene_to_file.call_deferred(
-		"res://Scenes/dungeon_scene.tscn"
-	)
+	add_sibling(DUNGEON_ENTRANCE_MENU.instantiate())
+	queue_free.call_deferred()
 
 
 func _on_go_on_walk_button_pressed() -> void:
