@@ -1,11 +1,13 @@
+#2.2.1. The game keeps track of how much you have walked
+#2.6.1. Player closes the app just by shutting down the app on their phone(For this the step count will be saved)
 extends Node
 
 signal steps_updated
 
+#2.6.1. The step count saves at here. 
 const SAVE_PATH := "user://save.cfg"
 const POLL_INTERVAL := 2.0
 
-# Read by other scripts (walking_mode.gd, quest_manager.gd).
 var step_data_ready: bool = false
 var total_steps: int = 0
 var last_step_count: int = 0
@@ -21,11 +23,10 @@ func _ready() -> void:
 	load_data()
 	_try_start()
 
-
+#2.2.1. Pause stops polling; resume reads steps again. 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_RESUMED:
 		if poll_timer == null:
-			# Not connected yet (permission denied, Health Connect just installed, etc.).
 			_try_start()
 		else:
 			refresh_steps()
@@ -33,9 +34,7 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_APPLICATION_PAUSED and poll_timer:
 		poll_timer.stop()
 
-
-# Connect to Health Connect, do a first read, then start polling.
-# _setting_up stays true for the whole sequence so a resume cannot start it twice.
+#2.2.1. Connet, first read, then polling. 
 func _try_start() -> void:
 	if _setting_up or poll_timer:
 		return
@@ -45,7 +44,7 @@ func _try_start() -> void:
 		_start_polling()
 	_setting_up = false
 
-
+#2.2.1. This is the polling. When health connect connected well it should poll the data. 
 func _start_polling() -> void:
 	poll_timer = Timer.new()
 	poll_timer.wait_time = POLL_INTERVAL
@@ -53,7 +52,8 @@ func _start_polling() -> void:
 	add_child(poll_timer)
 	poll_timer.start()
 
-
+#2.2.1 Due to condition that android devices can poll the data from health connect app that given at android phone
+#It should ask permission for the polling the step data. 
 func setup_health() -> bool:
 	if OS.get_name() != "Android":
 		print("Not running on Android - Health Connect skipped")
@@ -65,7 +65,6 @@ func setup_health() -> bool:
 
 	health = Engine.get_singleton("HealthConnect")
 
-	# 1 = unsupported, 2 = install/update needed, 3 = available
 	var status: int = health.getSdkStatusCode()
 	if status != 3:
 		print("Health Connect not available, status=", status)
@@ -73,7 +72,6 @@ func setup_health() -> bool:
 			health.openHealthConnectInstall()
 		return false
 
-	# The permission launcher registers on activity creation and may not be ready yet.
 	var waited := 0.0
 	while not health.isPermissionLauncherReady() and waited < 5.0:
 		await get_tree().create_timer(0.25).timeout
@@ -101,7 +99,7 @@ func setup_health() -> bool:
 
 	return true
 
-
+#2.2.1. It should refhres steps every 24 hours. It shouldn't save every inch of data. It will be too heavy. 
 func refresh_steps() -> void:
 	if is_refreshing:
 		return
@@ -118,7 +116,6 @@ func refresh_steps() -> void:
 	if new_steps > 0:
 		save_data()
 	steps_updated.emit()
-
 
 # Returns today's step count, or -1 on error/timeout.
 func _read_today_steps() -> int:
@@ -142,7 +139,6 @@ func _read_today_steps() -> int:
 
 	return int(health.getTodaySteps())
 
-
 # Steps gained since the last read. Starts over on a new day.
 func calculate_new_steps(current_steps: int) -> int:
 	var today := Time.get_date_string_from_system()
@@ -156,7 +152,7 @@ func calculate_new_steps(current_steps: int) -> int:
 	last_step_count = current_steps
 	return new_steps
 
-
+#2.6.1. Writes the saved data into disk
 func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("save", "total_steps", total_steps)
@@ -167,7 +163,7 @@ func save_data() -> void:
 	if error != OK:
 		push_error("Save failed: %s" % error)
 
-
+#2.6.1. Restores saved step when game starts. 
 func load_data() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:

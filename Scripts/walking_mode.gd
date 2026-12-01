@@ -1,3 +1,13 @@
+#2.2.16 player enters the walking scene.
+#2.2.12 the player's saved look is shown on the walking character. 
+#2.2.1 steps walked are displayed.
+#2.3.1 reward_type selects what the palyer collects while walking.
+#2.3.2 rewards are given while walking and a notification popup is shown. 
+#2.3.4 resources are added to the inventory. 
+#2.3.5 dungeons are scouted and added to the dungeon inventory.
+#2.3.6 the current character gains exprience by walking.
+#2.3.7 the palyer can go back to the hub
+
 extends Node3D
  
 @export var distance_label: Label
@@ -5,22 +15,26 @@ extends Node3D
 @export var back_button: Button
 @export var reward_anchor: Node3D
 @export var spin_degrees_per_second: float = 15.0
- 
+
+#2.2.1. Phone motion sensor, The walking mode needs live steps. The polling from health connect were slow
+#Which this only shows when user walks with walking mode. The actual rewards based on health connct
 @export_group("Motion Sensor")
 @export var use_motion_sensor: bool = true
 @export var step_threshold: float = 1.2
 @export var stop_after_seconds: float = 1.5
 @export_group("")
  
+#2.3.1. Resource type
 enum RewardType { MATERIALS, XP, DUNGEON }
- 
+
 @export_group("Rewards")
 @export var reward_type: RewardType = RewardType.MATERIALS
 @export var xp_per_step: int = 1
-@export var steps_per_dungeon: int = 1000
+@export var steps_per_dungeon: int = 10 #temp
 @export var dungeon_level: int = 1
 @export_group("")
- 
+
+#Just for the looks
 @export_group("Tree")
 @export var tree_scene: PackedScene
 @export var tree_scale: float = 1.0
@@ -35,7 +49,6 @@ enum RewardType { MATERIALS, XP, DUNGEON }
 @export var line_color: Color = Color(0.95, 0.92, 0.8)
 @export_group("")
  
-const DUNGEON_SAVE_PATH := "user://walking_dungeon.cfg"
 const TAILOR_SCRIPT := preload("res://Scripts/tailor_menu.gd")
 const UV_NUDGE := -0.011
 const DASH_SIZE := Vector3(0.12, 0.03, 0.35)
@@ -47,9 +60,7 @@ const FALLBACK_MAX_WALK := 60.0
 var last_reward_total: int = -1
 var last_seen_total: int = -1
  
-# Steps counted by the phone sensor that Health Connect has not reported yet (display only).
 var _live_extra: int = 0
-var _dungeon_progress: int = 0
 var _hc_seen: int = -1
  
 var walk_time_left: float = 0.0
@@ -74,9 +85,8 @@ var _baked_meshes: Array[MeshInstance3D] = []
 @onready var model: Node3D = $WalkingModel
 var anim: AnimationPlayer
  
- 
+#2.2.16. Called when the player enters the walking mode. 
 func _ready() -> void:
-	_load_dungeon_progress()
 	if back_button:
 		back_button.pressed.connect(_on_back_pressed)
  
@@ -87,7 +97,7 @@ func _ready() -> void:
 	last_seen_total = HealthSteps.total_steps
 	_on_steps_updated()
  
- 
+#2.2.12. Shows the player's saved outfit on the walking character.
 func _setup_character() -> void:
 	_bake_rest_pose_masks()
 	TAILOR_SCRIPT.apply_saved_outfit(model)
@@ -112,7 +122,9 @@ func _setup_character() -> void:
 	if anim.has_animation("idle"):
 		anim.play("idle")
  
- 
+#For the planet looks. Each walking mode scene shares similar system but the look of each mode were different
+#Which the player knows what mode they are actually in. 
+#The palyer shown in scene does not actually walk front the planet just spins so it look like player is walk. 
 func _bake_rest_pose_masks() -> void:
 	_baked_meshes.clear()
 	var character := model.get_node_or_null("character-female-e2")
@@ -159,7 +171,7 @@ func _bake_rest_pose_masks() -> void:
 		mi.mesh = baked 
 		_baked_meshes.append(mi)
 		print("[Walk] baked ", mi.name, ": ", moved, " vertices")
- 
+
 func _setup_planet() -> void:
 	if has_node("Road") and $Road.get_parent() != planet_pivot:
 		$Road.reparent(planet_pivot)
@@ -291,7 +303,7 @@ func _update_walk_state() -> void:
 		walk_time_left = minf(walk_time_left + secs, FALLBACK_MAX_WALK)
 	last_seen_total = total
  
- 
+#2.2.1. Counts steps with the accelerometer (Just like it said on front. It only for display only. Actual rewards come from health connect)
 func _check_motion(delta: float) -> bool:
 	if OS.get_name() != "Android":
 		return false
@@ -334,7 +346,9 @@ func _check_motion(delta: float) -> bool:
  
 	return _step_streak >= 2
  
- 
+#2.3.1
+#2.3.2
+#Reads new steps and gives the rewards chosen by reward_type. It should show the player that what resource they gained. 
 func _on_steps_updated() -> void:
 	# Health Connect caught up: remove the steps it now includes from the live estimate.
 	var hc_now: int = maxi(HealthSteps.last_step_count, 0)
@@ -377,34 +391,16 @@ func _on_steps_updated() -> void:
 	if xp > 0 or dungeons > 0 or not gained.is_empty():
 		_show_reward_popup(gained, xp, dungeons)
  
- 
-# Adds one dungeon to the dungeon inventory for every steps_per_dungeon steps walked.
+#2.3.5. Scouts a dungeon and adds it to the inventory. 
 func _give_walking_dungeons(new_steps: int) -> int:
-	_dungeon_progress += new_steps
-	var per := maxi(steps_per_dungeon, 1)
-	var count := int(float(_dungeon_progress) / per)
-	_dungeon_progress %= per
-	_save_dungeon_progress()
- 
+	var count := QuestRewards.add_dungeon_steps(new_steps, steps_per_dungeon)
 	for i in count:
 		GlobalManager.dungeonsInvArray.append(
 			GlobalManager.dungGen.generateDungeonResource(dungeon_level)
 		)
 	return count
  
- 
-func _load_dungeon_progress() -> void:
-	var cfg := ConfigFile.new()
-	if cfg.load(DUNGEON_SAVE_PATH) == OK:
-		_dungeon_progress = int(cfg.get_value("walk", "dungeon_progress", 0))
- 
- 
-func _save_dungeon_progress() -> void:
-	var cfg := ConfigFile.new()
-	cfg.set_value("walk", "dungeon_progress", _dungeon_progress)
-	cfg.save(DUNGEON_SAVE_PATH)
- 
- 
+#2.3.6. Awards expreince to the party for steps walked. 
 # Gives the same XP to every party member, like a won battle does.
 func _give_walking_xp(new_steps: int) -> int:
 	var xp := new_steps * xp_per_step
@@ -419,7 +415,7 @@ func _give_walking_xp(new_steps: int) -> int:
 			character.currentExperience += xp
 	return xp
  
- 
+#2.2.1. Updates the steps label. 
 func _update_walk_ui() -> void:
 	if not steps_label or not distance_label:
 		return
@@ -438,7 +434,7 @@ func _update_walk_ui() -> void:
 	steps_label.text = "Today's steps: %d" % today_steps
 	distance_label.text = "Estimated distance: %.2f miles" % miles
  
- 
+#2.3.2 Notification that a rewards was gain. 
 func _show_reward_popup(gained: Dictionary, xp: int = 0, dungeons: int = 0) -> void:
 	if not is_instance_valid(reward_anchor):
 		push_warning("Connect Reward Anchor in the Inspector.")
@@ -473,6 +469,6 @@ func _show_reward_popup(gained: Dictionary, xp: int = 0, dungeons: int = 0) -> v
 	tween.parallel().tween_property(popup, "outline_modulate:a", 0.0, 2.0)
 	tween.finished.connect(popup.queue_free)
  
- 
+#2.3.7. Go back to the hub town. 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/main_town.tscn")

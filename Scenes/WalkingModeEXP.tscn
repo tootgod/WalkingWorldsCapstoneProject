@@ -25,22 +25,8 @@ distance_label = NodePath("CanvasLayer/VBoxContainer/Distance")
 steps_label = NodePath("CanvasLayer/VBoxContainer/steps_label")
 back_button = NodePath("CanvasLayer/VBoxContainer/Button")
 reward_anchor = NodePath("Reward")
-spin_degrees_per_second = null
-use_motion_sensor = null
-step_threshold = null
-stop_after_seconds = null
 reward_type = 1
-xp_per_step = null
-steps_per_dungeon = null
-dungeon_level = null
 tree_scene = ExtResource("2_ia7cf")
-tree_scale = null
-tree_count = null
-planet_radius = null
-tree_min_lat = null
-tree_max_lat = null
-line_dash_count = null
-line_color = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510714913]
 

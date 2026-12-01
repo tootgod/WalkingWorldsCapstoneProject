@@ -1,24 +1,30 @@
+#2.2.10. Player can recieve quest from NPC
+#2.2.11. Daily walking quest award resource, one reward per day
+#2.2.1. Quest progress uses the walk-step count from HealthSteps
+
 extends Node
- 
+
+#2.2.10. Pool of quest the NPC can offer
 @export var quests: Array[Quest] = []
 @export var quest_list: VBoxContainer
  
+#2.6.1. Quest states are saved here so they presist after closing the app. 
 const SAVE_PATH := "user://walking_quests.cfg"
+#No more than 3. There are about 6 quests
 const DAILY_QUEST_COUNT := 3
- 
+
 var states: Dictionary = {}
 var rows: Dictionary = {}
 var steps_ready: bool = false
 var quest_day: String = ""
 var daily_quests: Array[Quest] = []
  
- 
 func _ready() -> void:
 	load_states()
 	HealthSteps.steps_updated.connect(_sync_steps)
 	_sync_steps()
  
- 
+#2.2.10. Builds the quest list the player sees after talking to the NPC
 func build_list() -> void:
 	if quest_list == null:
 		push_error("Quest List needs a VBoxContainer connection.")
@@ -47,8 +53,10 @@ func build_list() -> void:
  
 	update_ui()
  
- 
-## First press accepts the quest, a later press (once complete) claims the reward.
+#2.2.10
+#2.2.11
+#Accepting a quest adds it to the list. Clamining gives the rewards.
+#First press accepts the quest, a later press (once complete) claims the reward.
 func accept_quest(quest_id: String) -> void:
 	if quest_day != Time.get_date_string_from_system():
 		_sync_steps()
@@ -78,7 +86,7 @@ func accept_quest(quest_id: String) -> void:
 		update_ui()
 		return
  
- 
+#2.2.10. Refreshes progress and button text of each quest row. 
 func update_ui() -> void:
 	for quest in daily_quests:
 		if not rows.has(quest.id):
@@ -120,7 +128,7 @@ func update_ui() -> void:
 			button.text = "Accept"
 			button.disabled = false
  
- 
+#2.6.1. Saves quest progress
 func save_states() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("quests", "states", states)
@@ -129,7 +137,7 @@ func save_states() -> void:
 	if error != OK:
 		push_error("Quest save failed: %s" % error)
  
- 
+#2.6.1. Restores quest progress
 func load_states() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:
@@ -140,7 +148,10 @@ func load_states() -> void:
 	if saved_states is Dictionary:
 		states = saved_states
  
- 
+#2.2.1
+#2.2.10
+#Updates progress of accepted quests from today's step count(Health Connect)
+#Different from phone censor
 func _sync_steps() -> void:
 	_refresh_daily_quests()
  
@@ -168,12 +179,12 @@ func _sync_steps() -> void:
 	if progress_changed or ui_changed:
 		update_ui()
  
- 
+#2.2.11. Reward key, so a quest apys out only once per day. 
 func _reward_id(quest: Quest) -> String:
 	return "daily_quest:%s:%s" % [quest.id, Time.get_date_string_from_system()]
  
- 
-## Picks the same 3 quests for the whole day (seeded by the date).
+#2.2.11. Daily quest refresh every day. 
+# Picks the same 3 quests for the whole day (seeded by the date).
 func _refresh_daily_quests() -> void:
 	var today := Time.get_date_string_from_system()
 	if quest_day == today and not daily_quests.is_empty():
