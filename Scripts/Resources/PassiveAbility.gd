@@ -5,4 +5,4 @@ extends Resource
 @export var name:String
 
 
-@abstract func do_ability_effect()
+@abstract func do_ability_effect(input:Variant)

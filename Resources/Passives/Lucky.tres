@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Lucky" format=3 uid="uid://cma3hgjeqlw1h"]
+
+[ext_resource type="Script" uid="uid://dlwn7ffcgmeyv" path="res://Scripts/Resources/Passives/Lucky.gd" id="1_t4j8k"]
+
+[resource]
+script = ExtResource("1_t4j8k")
+metadata/_custom_type_script = "uid://dlwn7ffcgmeyv"

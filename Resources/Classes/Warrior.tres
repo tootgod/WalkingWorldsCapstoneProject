@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://byw70jil3xeno" path="res://Scripts/Resources/CharacterClass.gd" id="3_4l6fw"]
 [ext_resource type="Resource" uid="uid://be6fcrwj5b23v" path="res://Resources/Moves/BowSlash.tres" id="3_o2j81"]
 [ext_resource type="Resource" uid="uid://bmlu5kbx65rbu" path="res://Resources/Moves/Giant Slam.tres" id="4_o2j81"]
+[ext_resource type="Resource" uid="uid://bch0mogey0fx8" path="res://Resources/Passives/SkinOfSteel.tres" id="6_jgum8"]
+[ext_resource type="Resource" uid="uid://da1l03m3k4cl0" path="res://Resources/Passives/MuscleMaster.tres" id="7_hu0wc"]
+[ext_resource type="Resource" uid="uid://rncs7of1t4qq" path="res://Resources/Passives/Quickfooted.tres" id="8_let3v"]
+[ext_resource type="Resource" uid="uid://cma3hgjeqlw1h" path="res://Resources/Passives/Lucky.tres" id="9_qrqt7"]
 
 [resource]
 script = ExtResource("3_4l6fw")
@@ -15,6 +19,7 @@ movesPerLevelDict = Dictionary[int, ExtResource("1_826s2")]({
 1: ExtResource("3_o2j81"),
 2: ExtResource("4_o2j81")
 })
+potentialPassives = Array[ExtResource("2_dlxwq")]([ExtResource("6_jgum8"), ExtResource("7_hu0wc"), ExtResource("8_let3v"), ExtResource("9_qrqt7")])
 defenseGrowth = 5.0
 healthGrowth = 10.0
 manaGrowth = 4.0

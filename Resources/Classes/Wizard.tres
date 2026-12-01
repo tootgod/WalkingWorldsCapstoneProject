@@ -6,6 +6,8 @@
 [ext_resource type="Resource" uid="uid://dqbiigi0w1xqy" path="res://Resources/Moves/Fireball.tres" id="2_ul22t"]
 [ext_resource type="Resource" uid="uid://c4uxjao2wpo8o" path="res://Resources/Moves/DrowningStrike.tres" id="3_ul22t"]
 [ext_resource type="Resource" uid="uid://yjgb8og246bq" path="res://Resources/Passives/MagicMaster.tres" id="4_aie12"]
+[ext_resource type="Resource" uid="uid://cma3hgjeqlw1h" path="res://Resources/Passives/Lucky.tres" id="6_3g3hp"]
+[ext_resource type="Resource" uid="uid://rncs7of1t4qq" path="res://Resources/Passives/Quickfooted.tres" id="7_tp1da"]
 
 [resource]
 script = ExtResource("1_in1gy")
@@ -14,7 +16,7 @@ movesPerLevelDict = Dictionary[int, ExtResource("1_krp6f")]({
 0: ExtResource("3_ul22t"),
 1: ExtResource("2_ul22t")
 })
-potentialPassives = Array[ExtResource("2_ph5ah")]([ExtResource("4_aie12")])
+potentialPassives = Array[ExtResource("2_ph5ah")]([ExtResource("4_aie12"), ExtResource("6_3g3hp"), ExtResource("7_tp1da")])
 defenseGrowth = 2.0
 healthGrowth = 5.0
 manaGrowth = 10.0
