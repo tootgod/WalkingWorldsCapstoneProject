@@ -10,7 +10,7 @@ extends Resource
 #@export var passiveEffect:PassiveAbility
 @export var equipType:GlobalData.equipmentType
 ##Level 0 means item is a blueprint
-@export var equipmentLevel:int = 1
+@export var equipmentLevel:int = 0
 #@export var rarity:GlobalData.rarityTiers
 @export var sprite:Texture2D = preload("res://icon.svg")
 
