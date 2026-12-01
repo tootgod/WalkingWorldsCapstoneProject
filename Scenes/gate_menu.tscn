@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://dpfygbxk44edm" path="res://Scripts/town_menu.gd" id="1_dmhmb"]
 [ext_resource type="PackedScene" uid="uid://lc5e12a28hac" path="res://Scenes/WalkingMode.tscn" id="2_ikx88"]
 [ext_resource type="PackedScene" uid="uid://buxse4yx4tj2g" path="res://Scenes/WalkingModeEXP.tscn" id="3_b6m4f"]
+[ext_resource type="PackedScene" uid="uid://dp68pfr5epev4" path="res://Scenes/WalkingModeDungeon.tscn" id="4_v2w5g"]
 
-[node name="GateMenu" type="Control" unique_id=105520813 node_paths=PackedStringArray("walk_button", "walk_exp_button")]
+[node name="GateMenu" type="Control" unique_id=105520813 node_paths=PackedStringArray("walk_button", "walk_exp_button", "walk_dungeon_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +17,8 @@ walking_scene = ExtResource("2_ikx88")
 walk_button = NodePath("WalkButton")
 walking_exp_scene = ExtResource("3_b6m4f")
 walk_exp_button = NodePath("WalkButtonEXP")
+walking_dungeon_scene = ExtResource("4_v2w5g")
+walk_dungeon_button = NodePath("WalkButtonDungeon")
 
 [node name="WalkButton" type="Button" parent="." unique_id=386318971]
 layout_mode = 0
@@ -34,6 +37,15 @@ offset_right = 222.0
 offset_bottom = 314.0
 text = "Go on a
 Walk for exp"
+
+[node name="WalkButtonDungeon" type="Button" parent="." unique_id=2036279204]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 136.0
+offset_right = 222.0
+offset_bottom = 214.0
+text = "Go on a
+Walk for Dungeon"
 
 [node name="Label" type="Label" parent="." unique_id=768436420]
 layout_mode = 0
@@ -63,5 +75,6 @@ Dungeon"
 
 [connection signal="pressed" from="WalkButton" to="." method="_on_walk_button_pressed"]
 [connection signal="pressed" from="WalkButtonEXP" to="." method="_on_walk_button_pressed"]
+[connection signal="pressed" from="WalkButtonDungeon" to="." method="_on_walk_button_pressed"]
 [connection signal="pressed" from="Close Button" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="Dungeon Button" to="." method="_on_dungeon_button_pressed"]

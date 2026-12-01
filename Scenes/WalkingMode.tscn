@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://lc5e12a28hac"]
 
 [ext_resource type="Script" uid="uid://cnuenv2nn76b3" path="res://Scripts/walking_mode.gd" id="1_6who0"]
+[ext_resource type="PackedScene" uid="uid://chll2oh2eekym" path="res://Assets/3d/kenney_mini-forest_1.0/Models/FBX format/tree.fbx" id="2_4ty36"]
 [ext_resource type="PackedScene" uid="uid://bgg585od5hdgn" path="res://Scenes/player_controlled_character.tscn" id="2_svjg4"]
-[ext_resource type="PackedScene" uid="uid://vuuhyrdp2ogq" path="res://Assets/kenney_mini-forest_1.0/Models/FBX format/tree-high.fbx" id="3_wdeq7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6sjcd"]
 albedo_color = Color(0.40636766, 0.958263, 0.56666976, 1)
@@ -25,7 +25,22 @@ distance_label = NodePath("CanvasLayer/VBoxContainer/Distance")
 steps_label = NodePath("CanvasLayer/VBoxContainer/steps_label")
 back_button = NodePath("CanvasLayer/VBoxContainer/Button")
 reward_anchor = NodePath("Reward")
-tree_scene = ExtResource("3_wdeq7")
+spin_degrees_per_second = null
+use_motion_sensor = null
+step_threshold = null
+stop_after_seconds = null
+reward_type = null
+xp_per_step = null
+steps_per_dungeon = null
+dungeon_level = null
+tree_scene = ExtResource("2_4ty36")
+tree_scale = null
+tree_count = null
+planet_radius = null
+tree_min_lat = null
+tree_max_lat = null
+line_dash_count = null
+line_color = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510714913]
 
