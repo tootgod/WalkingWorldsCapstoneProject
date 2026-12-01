@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cgsdrkuvuiwbj"]
+
+[ext_resource type="Script" uid="uid://cqq2xtcgcukj0" path="res://Scripts/equipmenu.gd" id="1_3q5df"]
+[ext_resource type="PackedScene" uid="uid://ci07itk04465o" path="res://Scenes/equipment_Change_panel.tscn" id="1_j0tm7"]
+
+[node name="Panel" type="Panel" unique_id=696704420]
+offset_right = 270.0
+offset_bottom = 600.0
+script = ExtResource("1_3q5df")
+
+[node name="Label" type="Label" parent="." unique_id=407488427]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 16.0
+offset_right = 176.0
+offset_bottom = 39.0
+text = "Equipment"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Label" unique_id=637007762]
+layout_mode = 0
+offset_left = -84.0
+offset_top = 35.0
+offset_right = 174.0
+offset_bottom = 544.0
+
+[node name="BackButton" type="Button" parent="Label/HBoxContainer" unique_id=1136798219]
+layout_mode = 2
+text = "<-"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Label/HBoxContainer" unique_id=1258891177]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="Label/HBoxContainer/VBoxContainer" unique_id=667607864]
+layout_mode = 2
+text = "Weapon"
+horizontal_alignment = 1
+
+[node name="EquipmentChangePanel" parent="Label/HBoxContainer/VBoxContainer" unique_id=2010119856 instance=ExtResource("1_j0tm7")]
+layout_mode = 2
+
+[node name="ArmorLabel" type="Label" parent="Label/HBoxContainer/VBoxContainer" unique_id=2136670691]
+layout_mode = 2
+text = "Armor"
+horizontal_alignment = 1
+
+[node name="EquipmentChangePanel2" parent="Label/HBoxContainer/VBoxContainer" unique_id=599508687 instance=ExtResource("1_j0tm7")]
+layout_mode = 2
+
+[node name="AccessoryLabel" type="Label" parent="Label/HBoxContainer/VBoxContainer" unique_id=692992214]
+layout_mode = 2
+text = "Accessory"
+horizontal_alignment = 1
+
+[node name="EquipmentChangePanel3" parent="Label/HBoxContainer/VBoxContainer" unique_id=237827543 instance=ExtResource("1_j0tm7")]
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="Label/HBoxContainer" unique_id=1595242020]
+layout_mode = 2
+text = "->"
+
+[node name="Button" type="Button" parent="Label" unique_id=2110766610]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 548.0
+offset_right = 62.0
+offset_bottom = 579.0
+text = "Exit"
+
+[connection signal="pressed" from="Label/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="startChange" from="Label/HBoxContainer/VBoxContainer/EquipmentChangePanel" to="." method="_on_equipment_change_panel_start_change"]
+[connection signal="startChange" from="Label/HBoxContainer/VBoxContainer/EquipmentChangePanel2" to="." method="_on_equipment_change_panel_2_start_change"]
+[connection signal="startChange" from="Label/HBoxContainer/VBoxContainer/EquipmentChangePanel3" to="." method="_on_equipment_change_panel_3_start_change"]
+[connection signal="pressed" from="Label/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Label/Button" to="." method="_on_exit_button_pressed"]
