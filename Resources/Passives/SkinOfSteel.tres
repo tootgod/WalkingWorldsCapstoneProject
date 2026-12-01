@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SkinOfSteel" format=3 uid="uid://bch0mogey0fx8"]
+
+[ext_resource type="Script" uid="uid://dn86gg0eudc4i" path="res://Scripts/Resources/Passives/SkinOfSteel.gd" id="1_2gjy8"]
+
+[resource]
+script = ExtResource("1_2gjy8")
+metadata/_custom_type_script = "uid://dn86gg0eudc4i"

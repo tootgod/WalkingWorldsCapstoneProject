@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MuscleMaster" format=3 uid="uid://da1l03m3k4cl0"]
+
+[ext_resource type="Script" uid="uid://csjyk5luokdqc" path="res://Scripts/Resources/Passives/MuscleMaster.gd" id="1_nnphl"]
+
+[resource]
+script = ExtResource("1_nnphl")
+metadata/_custom_type_script = "uid://csjyk5luokdqc"

@@ -35,15 +35,29 @@ func _ready() -> void:
 	$CanvasLayer/MoveSelection.subscribeToAllMovesSendAttack(_on_move_send_attack)
 	if GlobalManager.playerCharacter1 != null:
 		$Player_battle_Character.characterResource = GlobalManager.playerCharacter1
+		if $Player_battle_Character.characterResource.passiveAbility != null:
+			var test = $Player_battle_Character.characterResource.passiveAbility.do_ability_effect($Player_battle_Character.characterResource)
+			if test is CharacterResource:
+				$Player_battle_Character.characterResource = test
 		active_characters.append($Player_battle_Character)
 	else:
 		$Player_battle_Character.queue_free()
 	if GlobalManager.playerCharacter2 != null:
 		$Player_battle_Character2.characterResource = GlobalManager.playerCharacter2
+		if $Player_battle_Character2.characterResource.passiveAbility != null:
+			var test = $Player_battle_Character2.characterResource.passiveAbility.do_ability_effect($Player_battle_Character2.characterResource)
+			if test is CharacterResource:
+				$Player_battle_Character2.characterResource = test
+		$Player_battle_Character2.characterResource = GlobalManager.playerCharacter2
 		active_characters.append($Player_battle_Character2)
 	else:
 		$Player_battle_Character2.queue_free()
 	if GlobalManager.playerCharacter3 != null:
+		$Player_battle_Character3.characterResource = GlobalManager.playerCharacter3
+		if $Player_battle_Character3.characterResource.passiveAbility != null:
+			var test = $Player_battle_Character3.characterResource.passiveAbility.do_ability_effect($Player_battle_Character3.characterResource)
+			if test is CharacterResource:
+				$Player_battle_Character3.characterResource = test
 		$Player_battle_Character3.characterResource = GlobalManager.playerCharacter3
 		active_characters.append($Player_battle_Character3)
 	else:
@@ -56,7 +70,9 @@ func _ready() -> void:
 	if is_instance_valid($Enemy_battle_character3):
 		enemyArray.append($Enemy_battle_character3)
 
-
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("test"):
+		print($Player_battle_Character.characterResource.intelligence)
 func _on_enemy_battle_character_send_attack(moveToUse: Move, user: BattleCharacter) -> void:
 	var i = 0
 	var rand_char = active_characters.pick_random()
