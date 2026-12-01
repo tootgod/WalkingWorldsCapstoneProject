@@ -236,3 +236,8 @@ func loadGame():
 		playerCharacter2 = data.playerCharacter2 
 		playerCharacter3 = data.playerCharacter3 
 		dungeonKeysAmount = data.dungeonKeyAmount
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED \
+			or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_game()

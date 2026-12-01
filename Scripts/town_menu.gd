@@ -2,18 +2,35 @@ extends Control
 
 @export var walking_scene: PackedScene
 @export var walk_button: Button
+@export var walking_exp_scene: PackedScene
+@export var walk_exp_button: Button
+@export var walking_dungeon_scene: PackedScene
+@export var walk_dungeon_button: Button
+
 const LEVELING_MENU = preload("res://Scenes/leveling_menu.tscn")
 const DUNGEON_ENTRANCE_MENU = preload("res://Scenes/dungeon_entrance_menu.tscn")
 const EQUIPMENU = preload("res://Scenes/Equipmenu.tscn")
 
 
 func _ready() -> void:
-	if walk_button == null:
-		push_error("Walk Button에 Go on a walk 버튼을 연결해주세요.")
-		return
+	_connect_walk_button(walk_button, walking_scene, "Walk Button")
+	_connect_walk_button(walk_exp_button, walking_exp_scene, "Walk Exp Button")
+	_connect_walk_button(walk_dungeon_button, walking_dungeon_scene, "Walk Dungeon Button")
 
-	if not walk_button.pressed.is_connected(_on_go_on_walk_button_pressed):
-		walk_button.pressed.connect(_on_go_on_walk_button_pressed)
+
+func _connect_walk_button(button: Button, scene: PackedScene, label: String) -> void:
+	if button == null:
+		if label == "Walk Button":
+			push_error("Connect the '%s' in the Inspector." % label)
+		return
+	button.pressed.connect(_go_to_scene.bind(scene))
+
+
+func _go_to_scene(scene: PackedScene) -> void:
+	if scene == null:
+		push_error("Connect the walking scene in the Inspector.")
+		return
+	get_tree().change_scene_to_packed.call_deferred(scene)
 
 
 func _on_close_button_pressed() -> void:
@@ -33,16 +50,6 @@ func _on_log_out_button_pressed() -> void:
 func _on_dungeon_button_pressed() -> void:
 	add_sibling(DUNGEON_ENTRANCE_MENU.instantiate())
 	queue_free.call_deferred()
-
-
-func _on_go_on_walk_button_pressed() -> void:
-	print("걷기 버튼 실행됨")
-
-	if walking_scene == null:
-		push_error("Walking Scene에 walking_mode.tscn을 연결해주세요.")
-		return
-
-	get_tree().change_scene_to_packed.call_deferred(walking_scene)
 
 
 func _on_save_game_button_pressed() -> void:

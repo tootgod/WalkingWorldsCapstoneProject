@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://ryj2n5uatcqq" path="res://Scripts/SlidingCamera.gd" id="11_qocxq"]
 [ext_resource type="PackedScene" uid="uid://bgg585od5hdgn" path="res://Scenes/player_controlled_character.tscn" id="11_yij50"]
 [ext_resource type="PackedScene" uid="uid://me84xwa0nteb" path="res://Assets/TempAssets/KenneyAssets/kenney_graveyard-kit_5.0/Models/GLB format/character-skeleton.glb" id="13_i3axq"]
-[ext_resource type="Script" uid="uid://bhvom6rnneb01" path="res://Scenes/quest_guy.gd" id="14_qocxq"]
+[ext_resource type="Script" uid="uid://bhvom6rnneb01" path="res://Scripts/quest_guy.gd" id="14_qocxq"]
 [ext_resource type="PackedScene" path="res://Scenes/shop.tscn" id="14_shop"]
 [ext_resource type="Script" uid="uid://chishovli2v7o" path="res://Scripts/quest.gd" id="16_8bi2h"]
 [ext_resource type="Script" uid="uid://dcgqa2umf6mld" path="res://Scripts/quest_manager.gd" id="17_6fcwo"]
