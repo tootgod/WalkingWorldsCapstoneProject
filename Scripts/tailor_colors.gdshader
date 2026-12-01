@@ -2,10 +2,12 @@ shader_type spatial;
 
 uniform sampler2D palette : source_color, filter_nearest;
 uniform bool head;
+uniform bool use_baked_mask = false; 
 uniform vec4 pants : source_color = vec4(0.0);
 uniform vec4 shirt : source_color = vec4(0.0);
 uniform vec4 hair : source_color = vec4(0.0);
 varying vec3 model_position;
+varying vec4 baked; 
 
 void vertex() {
 	model_position = VERTEX;
