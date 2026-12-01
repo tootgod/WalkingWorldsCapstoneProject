@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://ci07itk04465o"]
+
+[ext_resource type="Script" uid="uid://c8accu232dlua" path="res://Scripts/equipment_change_panel.gd" id="1_e36gh"]
+[ext_resource type="Texture2D" uid="uid://b4k8srik7jbud" path="res://icon.svg" id="2_elbj0"]
+
+[node name="EquipmentChangePanel" type="Panel" unique_id=2010119856]
+custom_minimum_size = Vector2(203.915, 140)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -74.274994
+offset_bottom = -460.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e36gh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=668309676]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 140.0
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer" unique_id=548973193]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CenterContainer" unique_id=1887942860]
+layout_mode = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="HBoxContainer/CenterContainer/VBoxContainer" unique_id=159908279]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CenterContainer/VBoxContainer/CenterContainer2" unique_id=650189697]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_elbj0")
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/CenterContainer/VBoxContainer" unique_id=172384189]
+custom_minimum_size = Vector2(109.32, 0)
+layout_mode = 2
+text = "LourumIpsuimetudomuinui"
+clip_text = true
+text_overrun_behavior = 5
+
+[node name="LevelLabel" type="Label" parent="HBoxContainer/CenterContainer/VBoxContainer" unique_id=1998439854]
+custom_minimum_size = Vector2(109.32, 0)
+layout_mode = 2
+text = "Level: 1"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/CenterContainer/VBoxContainer" unique_id=460564135]
+layout_mode = 2
+
+[node name="EquipButton" type="Button" parent="HBoxContainer/CenterContainer/VBoxContainer/CenterContainer" unique_id=645774511]
+custom_maximum_size = Vector2(68.095, -1)
+layout_mode = 2
+text = "Change"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer" unique_id=172462336]
+custom_minimum_size = Vector2(88.77, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/ScrollContainer" unique_id=838239858]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=470937721]
+layout_mode = 2
+text = "Spd: +20"
+
+[node name="DefLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=147848118]
+layout_mode = 2
+text = "Def: +20"
+
+[node name="WillLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1472545522]
+layout_mode = 2
+text = "Will: +20"
+
+[node name="StrengthLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=187645467]
+layout_mode = 2
+text = "Str: +20"
+
+[node name="IntLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1675586044]
+layout_mode = 2
+text = "Int: +20"
+
+[node name="BonusHealthLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1974055599]
+layout_mode = 2
+text = "Health: +20"
+
+[node name="BonusManaLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=628403561]
+layout_mode = 2
+text = "Mana: +20"
+
+[node name="LuckLabel" type="Label" parent="HBoxContainer/ScrollContainer/VBoxContainer" unique_id=2089096894]
+layout_mode = 2
+text = "Luck: +20"
+
+[connection signal="pressed" from="HBoxContainer/CenterContainer/VBoxContainer/CenterContainer/EquipButton" to="." method="_on_equip_button_pressed"]
