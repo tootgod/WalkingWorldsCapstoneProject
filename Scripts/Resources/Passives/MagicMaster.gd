@@ -7,5 +7,9 @@ extends PassiveAbility
 func _init(p_name = "Magic Master") -> void:
 	name = p_name
 
-func do_ability_effect():
-	pass
+func do_ability_effect(input:Variant):
+	if input is CharacterResource:
+		print("attempt int increase")
+		input.intelligence = input.intelligence * 2
+		return input
+	return null

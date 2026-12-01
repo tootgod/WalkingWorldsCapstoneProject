@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MagicResistant" format=3 uid="uid://b16u1mcrx2tl7"]
+
+[ext_resource type="Script" uid="uid://dgb0f0dmhpbic" path="res://Scripts/Resources/Passives/MagicResistant.gd" id="1_8ofg7"]
+
+[resource]
+script = ExtResource("1_8ofg7")
+metadata/_custom_type_script = "uid://dgb0f0dmhpbic"

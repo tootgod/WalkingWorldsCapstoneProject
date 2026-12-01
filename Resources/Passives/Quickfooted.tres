@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Quickfooted" format=3 uid="uid://rncs7of1t4qq"]
+
+[ext_resource type="Script" uid="uid://40ka2fn4sxwb" path="res://Scripts/Resources/Passives/Quickfooted.gd" id="1_okx7m"]
+
+[resource]
+script = ExtResource("1_okx7m")
+metadata/_custom_type_script = "uid://40ka2fn4sxwb"
