@@ -41,11 +41,11 @@ func endBattleWin():
 		var treasure:Equipment = equipmentGenerator.generateRandomEquipment(GlobalManager.dungeonRes.dungeonLevel)
 		match treasure.equipType:
 			GlobalData.equipmentType.WEAPON:
-				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE WEAPON!\n(CLICK TO DISMISS)"
+				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE WEAPON!"
 			GlobalData.equipmentType.ARMOR:
-				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE ARMOR!\n(CLICK TO DISMISS)"
+				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE ARMOR!"
 			GlobalData.equipmentType.ACCESSORY:
-				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE ACCESSORY!\n(CLICK TO DISMISS)"
+				$"CanvasLayer/Text Panel/RewardText4".text = "GOT " + treasure.itemName + " THE ACCESSORY!"
 		GlobalManager.equipmentInventoryArray.append(treasure)
 	$"CanvasLayer/Text Panel".visible = true
 	await get_tree().create_timer(5.0).timeout

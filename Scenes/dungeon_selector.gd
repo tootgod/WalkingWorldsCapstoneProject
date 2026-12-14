@@ -11,6 +11,7 @@ func loadDungeon(dung:DungeonResource):
 
 func _on_upgrade_button_pressed() -> void:
 	if not dungeonRes.upgraded and GlobalManager.dungeonKeysAmount > 0:
+		GlobalManager.dungeonKeysAmount -= 1
 		$HBoxContainer/CenterContainer/VBoxContainer/CenterContainer2.visible = false
 		dungeonRes.dungeonLevel += 1
 		dungeonRes.upgraded = true

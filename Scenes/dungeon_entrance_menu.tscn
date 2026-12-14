@@ -49,3 +49,5 @@ offset_top = 476.0
 offset_right = 194.0
 offset_bottom = 499.0
 text = "Dungeon Keys: 0"
+
+[connection signal="pressed" from="Panel/ExitButton" to="." method="_on_exit_button_pressed"]

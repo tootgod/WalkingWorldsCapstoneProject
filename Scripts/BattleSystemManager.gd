@@ -116,7 +116,6 @@ func _on_move_send_attack(move:Move):
 			#return
 	await lastTappedChanged
 	if player_char_move_queue.front().checkMoveMana(move) and clearMove == false and lastTapped != null:
-		
 		clearMove = true
 		player_char_move_queue.front().removeMana(move)
 		

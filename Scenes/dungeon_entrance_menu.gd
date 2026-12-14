@@ -16,3 +16,6 @@ func addDungeonSelector(dungeon:DungeonResource):
 	select.loadDungeon(dungeon)
 	
 	$ScrollContainer/VBoxContainer.add_child(select)
+
+func _on_exit_button_pressed() -> void:
+	queue_free.call_deferred()
