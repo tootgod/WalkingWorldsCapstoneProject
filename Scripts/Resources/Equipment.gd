@@ -1,7 +1,6 @@
 class_name Equipment
 extends Resource
 
-
 @export var itemName:String
 @export_range(1, 99) var weaponRank: int = 1
 ##This contains the amount of materials needed as well as the material itself[br]

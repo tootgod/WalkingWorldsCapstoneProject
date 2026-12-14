@@ -6,6 +6,7 @@
 radius = 0.001
 
 [node name="DungeonMarker" type="Marker3D" unique_id=1967842234]
+visible = false
 script = ExtResource("1_rodha")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=756418375]

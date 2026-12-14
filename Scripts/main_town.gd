@@ -17,8 +17,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	#if Input.is_action_just_pressed("test"):
 		#print(GlobalManager.playerCharacter1.intelligence)
-	pass
-
+	if GlobalManager.playerCharacter1 != null:
+		GlobalManager.playerCharacter1.currentHealth = GlobalManager.playerCharacter1.maxHealth
+		GlobalManager.playerCharacter1.currentMana = GlobalManager.playerCharacter1.maxMana
+	if GlobalManager.playerCharacter2 != null:
+		GlobalManager.playerCharacter2.currentHealth = GlobalManager.playerCharacter2.maxHealth
+		GlobalManager.playerCharacter2.currentMana = GlobalManager.playerCharacter2.maxMana
+	if GlobalManager.playerCharacter3 != null:
+		GlobalManager.playerCharacter3.currentHealth = GlobalManager.playerCharacter3.maxHealth
+		GlobalManager.playerCharacter3.currentMana = GlobalManager.playerCharacter3.maxMana
 
 func _on_town_hall_town_hall_pressed(event_position:Vector3) -> void:
 		$"UI".add_child(TOWN_MENU.instantiate())

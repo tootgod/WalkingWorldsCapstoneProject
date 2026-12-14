@@ -9,10 +9,12 @@ const IRON = preload("res://Resources/MaterialItems/Iron.tres")
 const WOOD = preload("res://Resources/MaterialItems/Wood.tres")
 const IRON_WOOD = preload("res://Resources/Materials/IronWood.tres")
 const MAGIC_MASTER = preload("res://Resources/Passives/MagicMaster.tres")
+const MUSCLE_MASTER = preload("res://Resources/Passives/MuscleMaster.tres")
+
 const BAR_UPGRADE_COST = 2
 const PARTY_LIMIT = 2
 var BAR_RECRUITS = {
-	&"warrior": {"name": "Warrior", "rank": 1, "passive": null, "material": IRON, "cost": 2},
+	&"warrior": {"name": "Warrior", "rank": 1, "passive": MUSCLE_MASTER, "material": IRON, "cost": 2},
 	&"novice_wizard": {"name": "Novice Wizard", "rank": 1, "passive": MAGIC_MASTER, "material": WOOD, "cost": 2},
 	&"mage": {"name": "Mage", "rank": 2, "passive": MAGIC_MASTER, "material": IRON_WOOD, "cost": 2},
 }
