@@ -13,7 +13,15 @@ size = Vector3(5, 0.3, 5)
 size = Vector3(5, 0.3, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_44ght"]
-size = Vector3(2.1422348, 1.0010681, 2.989746)
+size = Vector3(2.1422348, 1.1377411, 2.989746)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvqhw"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.33333334)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qvrrf"]
+material = SubResource("StandardMaterial3D_mvqhw")
+size = Vector3(2.1422348, 1.1377411, 2.989746)
 
 [node name="Town Hall" type="Node3D" unique_id=1128652608]
 script = ExtResource("1_mvqhw")
@@ -69,7 +77,11 @@ shape = SubResource("BoxShape3D_44ght")
 [node name="Area3D" type="Area3D" parent="." unique_id=131771250]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=927942015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40656942, 0.63391674, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40656942, 0.7022532, 0)
 shape = SubResource("BoxShape3D_44ght")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1757076680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40656942, 0.7022532, 0)
+mesh = SubResource("BoxMesh_qvrrf")
 
 [connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]

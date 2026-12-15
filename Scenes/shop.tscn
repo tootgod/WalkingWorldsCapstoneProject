@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dpst7kbtkxj34"]
 
-[ext_resource type="Script" path="res://Scripts/Shop.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://bwfri6d5m7xgo" path="res://Scripts/Shop.gd" id="1_shop"]
 [ext_resource type="PackedScene" uid="uid://6scwsdhc5sey" path="res://Assets/TempAssets/KenneyAssets/kenney_fantasy-town-kit_2.0/Models/FBX format/wall-wood-corner.fbx" id="2_corner"]
 [ext_resource type="PackedScene" uid="uid://b8cchs6cypmsq" path="res://Assets/TempAssets/KenneyAssets/kenney_fantasy-town-kit_2.0/Models/FBX format/wall-wood-corner-edge.fbx" id="3_edge"]
 [ext_resource type="PackedScene" uid="uid://csn4sb77v8t76" path="res://Assets/TempAssets/KenneyAssets/kenney_fantasy-town-kit_2.0/Models/FBX format/wall-wood-door.fbx" id="4_door"]
@@ -16,56 +16,68 @@ size = Vector3(5, 0.3, 5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_building"]
 size = Vector3(2.1422348, 1.0010681, 2.989746)
 
-[node name="Shop" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ps1r"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.33333334)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ymrm4"]
+material = SubResource("StandardMaterial3D_3ps1r")
+size = Vector3(2.1422348, 1.1377411, 2.989746)
+
+[node name="Shop" type="Node3D" unique_id=79076189]
 script = ExtResource("1_shop")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=229134278]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1037176572]
 mesh = SubResource("BoxMesh_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1994566785]
 shape = SubResource("BoxShape3D_ground")
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Model" type="Node3D" parent="." unique_id=2038460937]
 
-[node name="wall-wood-corner" parent="Model" instance=ExtResource("2_corner")]
+[node name="wall-wood-corner" parent="Model" unique_id=2072177728 instance=ExtResource("2_corner")]
 transform = Transform3D(8.419156e-07, 0, -1.0000024, 0, 1, 0, 1.0000024, 0, 8.419156e-07, -1, 0.1500001, 1)
 
-[node name="wall-wood-corner (1)" parent="Model" instance=ExtResource("2_corner")]
+[node name="wall-wood-corner (1)" parent="Model" unique_id=1138589675 instance=ExtResource("2_corner")]
 transform = Transform3D(-1.0000029, 0, -9.685755e-07, 0, 1, 0, 9.685755e-07, 0, -1.0000029, -1, 0.1500001, -1)
 
-[node name="wall-wood-corner-edge" parent="Model" instance=ExtResource("3_edge")]
+[node name="wall-wood-corner-edge" parent="Model" unique_id=125828104 instance=ExtResource("3_edge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1500001, 1)
 
-[node name="wall-wood-corner-edge (1)" parent="Model" instance=ExtResource("3_edge")]
+[node name="wall-wood-corner-edge (1)" parent="Model" unique_id=1715502637 instance=ExtResource("3_edge")]
 transform = Transform3D(-5.662441e-07, 0, 1.0000013, 0, 1, 0, -1.0000013, 0, -5.662441e-07, 0, 0.1500001, -1)
 
-[node name="wall-wood-door" parent="Model" instance=ExtResource("4_door")]
+[node name="wall-wood-door" parent="Model" unique_id=1329163562 instance=ExtResource("4_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14999998, 0)
 
-[node name="wall-wood-block" parent="Model" instance=ExtResource("5_block")]
+[node name="wall-wood-block" parent="Model" unique_id=1807877586 instance=ExtResource("5_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1500001, 0)
 
-[node name="wall-wood-block (1)" parent="Model" instance=ExtResource("5_block")]
+[node name="wall-wood-block (1)" parent="Model" unique_id=1909399877 instance=ExtResource("5_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1500001, 1)
 
-[node name="wall-wood-block (2)" parent="Model" instance=ExtResource("5_block")]
+[node name="wall-wood-block (2)" parent="Model" unique_id=77477863 instance=ExtResource("5_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.14999986, -1)
 
-[node name="lantern" parent="Model" instance=ExtResource("6_lantern")]
+[node name="lantern" parent="Model" unique_id=1677248187 instance=ExtResource("6_lantern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.15, 0.7)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Model"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Model" unique_id=408911967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49056244, 0.65053403, -0.0026855469)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/StaticBody3D" unique_id=617921671]
 shape = SubResource("BoxShape3D_building")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1345275626]
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1935658427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40656942, 0.63391674, 0)
 shape = SubResource("BoxShape3D_building")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1398535086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40656942, 0.7022532, 0)
+mesh = SubResource("BoxMesh_ymrm4")
 
 [connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
